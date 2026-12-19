@@ -1,0 +1,16 @@
+{
+  "name": "kibimas",
+  "version": "1.0.0",
+  "description": "Kibimas: fishing app with bite forecast, map, catch log and fish guide",
+  "scripts": {
+    "build": "python3 build.py"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "suncalc": "^1.9.0"
+  },
+  "private": true
+}

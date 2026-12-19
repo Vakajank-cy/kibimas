@@ -1,0 +1,55 @@
+name: Release
+# Run it from the Actions tab (or: gh workflow run release.yml -f tag=v1.0.0).
+# Makes Kibimas.html, puts the web version on GitHub Pages and builds the apps for every device.
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { description: "Release tag (e.g. v1.0.0)", required: true }
+permissions:
+  contents: write
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build one HTML file
+        run: python3 build.py "${TAG#v}"
+        env: { TAG: "${{ inputs.tag }}" }
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          name: Kibimas ${{ inputs.tag }}
+          make_latest: true
+          body: |
+            **Kibimas** – bite forecast, fishing spots map, catch log, fish guide, knots. In Lithuanian, English and Russian.
+
+            - **Browser:** open https://vakajank-cy.github.io/kibimas/ or download `Kibimas.html`.
+            - **Android:** `Kibimas.apk` · **iPhone:** `Kibimas.ipa` (install with AltStore or Sideloadly)
+            - **Windows:** `-Setup-` installer or `portable.exe` · **Mac:** `.dmg` (arm64 = Apple chip, x64 = Intel) · **Linux:** `.AppImage` or `.deb`
+          files: dist/Kibimas.html
+      - uses: actions/upload-artifact@v4
+        with: { name: web, path: dist/index.html }
+      - name: Put the web version on GitHub Pages
+        run: |
+          mkdir -p _site && cp dist/index.html _site/ && cp assets/icon.png _site/icon.png && touch _site/.nojekyll
+          cd _site && git init -q -b gh-pages && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Kibimas ${{ inputs.tag }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+
+  apps:
+    needs: web
+    uses: Vakajank-cy/nova-setup/.github/workflows/web-app.yml@main
+    permissions:
+      contents: write
+    with:
+      tag: ${{ inputs.tag }}
+      name: "Kibimas"
+      id: lt.vakaris.kibimas
+      file: Kibimas
+      icon: assets/icon.png
+      background: "#0b5f5c"
+      accent: "#0b7a75"
+      category: public.app-category.sports
+      description: "Kibimas: bite forecast, fishing spots and catch log."
+      description-lt: "Kibimas: kibimo prognozė, žvejybos vietos ir laimikių dienoraštis."
+      device: location,camera
