@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Puts Kibimas into one file: dist/index.html (also copied as dist/Kibimas.html).  python3 build.py [version]"""
+"""Puts FishBite into one file: dist/index.html (also copied as dist/FishBite.html).  python3 build.py [version]"""
 import pathlib, sys, json
 root = pathlib.Path(__file__).parent
 v = sys.argv[1] if len(sys.argv) > 1 else json.loads((root / 'package.json').read_text())['version']
@@ -16,5 +16,5 @@ for k, s in parts.items():
     html = html.replace(k, s.replace('</script>', '<\\/script>'))
 out = root / 'dist'; out.mkdir(exist_ok=True)
 (out / 'index.html').write_text(html, encoding='utf-8')
-(out / 'Kibimas.html').write_text(html, encoding='utf-8')
+(out / 'FishBite.html').write_text(html, encoding='utf-8')
 print('dist/index.html', len(html) // 1024, 'KB, version', v)

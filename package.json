@@ -1,7 +1,7 @@
 {
   "name": "kibimas",
-  "version": "1.0.0",
-  "description": "Kibimas: fishing app with bite forecast, map, catch log and fish guide",
+  "version": "1.1.0",
+  "description": "FishBite: fishing app with bite forecast, map, catch log and fish guide",
   "scripts": {
     "build": "python3 build.py"
   },

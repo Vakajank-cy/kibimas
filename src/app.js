@@ -1,8 +1,8 @@
-/* Kibimas: a fishing app. Bite forecast from the weather, sun and moon; a map of spots; a catch log with
+/* FishBite: a fishing app. Bite forecast from the weather, sun and moon; a map of spots; a catch log with
    photos and statistics; fish, knots and a gear list. Everything stays on the phone or computer. */
 'use strict';
 
-const VERSION = window.KIBIMAS_VERSION || '1.0.0';
+const VERSION = window.KIBIMAS_VERSION || '1.1.0';
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -30,7 +30,7 @@ const T = {
     guide: 'Žuvų vadovas', bestMonths: 'Geriausi mėnesiai', baits: 'Masalai', lives: 'Kur gyvena', inSeason: 'Dabar sezonas', months: ['Sau', 'Vas', 'Kov', 'Bal', 'Geg', 'Bir', 'Lie', 'Rgp', 'Rgs', 'Spa', 'Lap', 'Grd'],
     knots: 'Mazgai', gear: 'Ką pasiimti', session: 'Žvejybos sesija', start: 'Pradėti', stop: 'Baigti', quickCatch: '+ Pagavau', inSession: 'Šioje sesijoje',
     data: 'Duomenys', export: 'Eksportuoti (JSON)', exportCsv: 'Eksportuoti (CSV)', import: 'Importuoti', imported: 'Importuota', clearAll: 'Ištrinti viską', sure: 'Tikrai ištrinti? To atšaukti negalima.',
-    about: 'Apie', aboutText: 'Kibimas – nemokama atviro kodo programa žvejams. Duomenys lieka tavo įrenginyje. Orai: Open-Meteo. Žemėlapis: OpenStreetMap.',
+    about: 'Apie', aboutText: 'FishBite – nemokama atviro kodo programa žvejams. Duomenys lieka tavo įrenginyje. Orai: Open-Meteo. Žemėlapis: OpenStreetMap.',
     rules: 'Žvejybos taisyklės (draudimai, mažiausi dydžiai, leidimai) keičiasi. Prieš žvejodamas pasitikrink galiojančias taisykles Aplinkos ministerijos svetainėje am.lrv.lt.',
     saved: 'Išsaugota', deleted: 'Ištrinta', locErr: 'Nepavyko nustatyti vietos', resetGear: 'Iš naujo',
     weatherAt: 'Orai pagavus', moonIllum: 'apšviesta', hours: 'val.', min: 'min.', tipOfDay: 'Šiandien verta gaudyti',
@@ -58,7 +58,7 @@ const T = {
     guide: 'Fish guide', bestMonths: 'Best months', baits: 'Baits', lives: 'Where it lives', inSeason: 'In season now', months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
     knots: 'Knots', gear: 'What to bring', session: 'Fishing session', start: 'Start', stop: 'Finish', quickCatch: '+ Caught one', inSession: 'This session',
     data: 'Data', export: 'Export (JSON)', exportCsv: 'Export (CSV)', import: 'Import', imported: 'Imported', clearAll: 'Delete everything', sure: 'Really delete? This cannot be undone.',
-    about: 'About', aboutText: 'Kibimas is a free, open-source app for anglers. Your data stays on your device. Weather: Open-Meteo. Map: OpenStreetMap.',
+    about: 'About', aboutText: 'FishBite is a free, open-source app for anglers. Your data stays on your device. Weather: Open-Meteo. Map: OpenStreetMap.',
     rules: 'Fishing rules (closed seasons, minimum sizes, licences) change. Before fishing, check the rules in force with your local authority (in Lithuania: am.lrv.lt).',
     saved: 'Saved', deleted: 'Deleted', locErr: 'Could not find your location', resetGear: 'Reset',
     weatherAt: 'Weather at catch', moonIllum: 'lit', hours: 'h', min: 'min', tipOfDay: 'Worth fishing for today',
@@ -86,7 +86,7 @@ const T = {
     guide: 'Справочник рыб', bestMonths: 'Лучшие месяцы', baits: 'Наживки', lives: 'Где живёт', inSeason: 'Сейчас сезон', months: ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'],
     knots: 'Узлы', gear: 'Что взять', session: 'Рыбалка', start: 'Начать', stop: 'Закончить', quickCatch: '+ Поймал', inSession: 'За эту рыбалку',
     data: 'Данные', export: 'Экспорт (JSON)', exportCsv: 'Экспорт (CSV)', import: 'Импорт', imported: 'Импортировано', clearAll: 'Удалить всё', sure: 'Точно удалить? Отменить нельзя.',
-    about: 'О программе', aboutText: 'Kibimas — бесплатное приложение с открытым кодом для рыбаков. Данные остаются на твоём устройстве. Погода: Open-Meteo. Карта: OpenStreetMap.',
+    about: 'О программе', aboutText: 'FishBite — бесплатное приложение с открытым кодом для рыбаков. Данные остаются на твоём устройстве. Погода: Open-Meteo. Карта: OpenStreetMap.',
     rules: 'Правила рыбалки (запреты, минимальные размеры, разрешения) меняются. Перед рыбалкой проверь действующие правила (в Литве: am.lrv.lt).',
     saved: 'Сохранено', deleted: 'Удалено', locErr: 'Не удалось определить место', resetGear: 'Сбросить',
     weatherAt: 'Погода при поимке', moonIllum: 'освещено', hours: 'ч', min: 'мин', tipOfDay: 'Сегодня стоит ловить',
@@ -493,7 +493,7 @@ function openCatch(id) {
     <div class="row"><button class="btn light" id="ed" style="flex:1">✎</button>${navigator.share ? `<button class="btn light" id="sh">${esc(t('share'))}</button>` : ''}<button class="btn red" id="dl">${esc(t('del'))}</button></div>`);
   $('#ed').onclick = () => editCatch(c);
   $('#dl').onclick = async () => { if (!confirm(t('sure'))) return; await db.del(c.id); CATCHES = CATCHES.filter((x) => x.id !== c.id); closeDialog(); toast(t('deleted')); render(); };
-  if ($('#sh')) $('#sh').onclick = () => navigator.share({ title: 'Kibimas', text: `🎣 ${fishName(c.species)}${c.weight ? ' ' + c.weight + ' kg' : ''}${c.length ? ', ' + c.length + ' cm' : ''} – Kibimas` }).catch(() => {});
+  if ($('#sh')) $('#sh').onclick = () => navigator.share({ title: 'FishBite', text: `🎣 ${fishName(c.species)}${c.weight ? ' ' + c.weight + ' kg' : ''}${c.length ? ', ' + c.length + ' cm' : ''} – FishBite` }).catch(() => {});
 }
 function editCatch(c0, preset) {
   const c = c0 || { id: uid(), at: Date.now(), species: preset?.species || store.get('lastSpecies', 'perch'), bait: store.get('lastBait', ''), method: store.get('lastMethod', 'float'), spot: PLACE?.name || '' };
@@ -611,7 +611,7 @@ function renderMore() {
       ${T[L] && GEAR[L].map((g, k) => `<label class="check ${gearDone.includes(k) ? 'done' : ''}"><input type="checkbox" data-g="${k}" ${gearDone.includes(k) ? 'checked' : ''}><span>${esc(g)}</span></label>`).join('')}</div>
     <div class="card"><h2>⏱ ${esc(t('session'))}</h2><button class="btn" id="sess" style="width:100%">${esc(SESSION.start ? t('inSession') : t('start'))}</button></div>
     <div class="card"><h2>💾 ${esc(t('data'))}</h2><div class="row" style="flex-wrap:wrap"><button class="btn light" id="ex">${esc(t('export'))}</button><button class="btn light" id="exc">${esc(t('exportCsv'))}</button><button class="btn light" id="im">${esc(t('import'))}</button><button class="btn red" id="clr">${esc(t('clearAll'))}</button></div></div>
-    <div class="card"><h2>${esc(t('about'))}</h2><p>${esc(t('aboutText'))}</p><p class="legal">${esc(t('rules'))}</p><p class="muted">Kibimas v${esc(VERSION)} · <a href="https://github.com/Vakajank-cy/kibimas" target="_blank" rel="noopener">GitHub</a></p></div>`;
+    <div class="card"><h2>${esc(t('about'))}</h2><p>${esc(t('aboutText'))}</p><p class="legal">${esc(t('rules'))}</p><p class="muted">FishBite v${esc(VERSION)} · <a href="https://github.com/Vakajank-cy/kibimas" target="_blank" rel="noopener">GitHub</a></p></div>`;
   $$('[data-k]').forEach((el) => (el.onclick = () => openKnot(el.dataset.k)));
   $$('[data-g]').forEach((el) => (el.onchange = () => { const k = +el.dataset.g; let a = store.get('gear', []); a = el.checked ? [...a, k] : a.filter((x) => x !== k); store.set('gear', a); el.parentElement.classList.toggle('done', el.checked); }));
   $('#gr').onclick = () => { store.set('gear', []); renderMore(); };

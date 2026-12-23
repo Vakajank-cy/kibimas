@@ -1,6 +1,6 @@
 name: Release
 # Run it from the Actions tab (or: gh workflow run release.yml -f tag=v1.0.0).
-# Makes Kibimas.html, puts the web version on GitHub Pages and builds the apps for every device.
+# Makes FishBite.html, puts the web version on GitHub Pages and builds the apps for every device.
 on:
   workflow_dispatch:
     inputs:
@@ -18,22 +18,22 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag }}
-          name: Kibimas ${{ inputs.tag }}
+          name: FishBite ${{ inputs.tag }}
           make_latest: true
           body: |
-            **Kibimas** – bite forecast, fishing spots map, catch log, fish guide, knots. In Lithuanian, English and Russian.
+            **FishBite** – bite forecast, fishing spots map, catch log, fish guide, knots. In Lithuanian, English and Russian.
 
-            - **Browser:** open https://vakajank-cy.github.io/kibimas/ or download `Kibimas.html`.
-            - **Android:** `Kibimas.apk` · **iPhone:** `Kibimas.ipa` (install with AltStore or Sideloadly)
+            - **Browser:** open https://vakajank-cy.github.io/kibimas/ or download `FishBite.html`.
+            - **Android:** `FishBite.apk` · **iPhone:** `FishBite.ipa` (install with AltStore or Sideloadly)
             - **Windows:** `-Setup-` installer or `portable.exe` · **Mac:** `.dmg` (arm64 = Apple chip, x64 = Intel) · **Linux:** `.AppImage` or `.deb`
-          files: dist/Kibimas.html
+          files: dist/FishBite.html
       - uses: actions/upload-artifact@v4
         with: { name: web, path: dist/index.html }
       - name: Put the web version on GitHub Pages
         run: |
           mkdir -p _site && cp dist/index.html _site/ && cp assets/icon.png _site/icon.png && touch _site/.nojekyll
           cd _site && git init -q -b gh-pages && git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Kibimas ${{ inputs.tag }}"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "FishBite ${{ inputs.tag }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
 
   apps:
@@ -43,13 +43,14 @@ jobs:
       contents: write
     with:
       tag: ${{ inputs.tag }}
-      name: "Kibimas"
+      name: "FishBite"
       id: lt.vakaris.kibimas
-      file: Kibimas
+      file: FishBite
+      old-name: "Kibimas"
       icon: assets/icon.png
       background: "#0b5f5c"
       accent: "#0b7a75"
       category: public.app-category.sports
-      description: "Kibimas: bite forecast, fishing spots and catch log."
-      description-lt: "Kibimas: kibimo prognozė, žvejybos vietos ir laimikių dienoraštis."
+      description: "FishBite: bite forecast, fishing spots and catch log."
+      description-lt: "FishBite: kibimo prognozė, žvejybos vietos ir laimikių dienoraštis."
       device: location,camera

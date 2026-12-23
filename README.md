@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/icon.png" width="120" alt="Kibimas icon"></p>
+<p align="center"><img src="assets/icon.png" width="120" alt="FishBite icon"></p>
 
-<h1 align="center">Kibimas</h1>
+<h1 align="center">FishBite</h1>
 
 <p align="center"><b>A fishing app: bite forecast, fishing spots, catch log and fish guide.</b><br>
 In Lithuanian, English and Russian. Free and open source. Your data stays on your device.</p>
@@ -45,10 +45,10 @@ Fishing rules (closed seasons, minimum sizes, licences) change, so check the rul
 
 | Device | File |
 | --- | --- |
-| Any browser | [vakajank-cy.github.io/kibimas](https://vakajank-cy.github.io/kibimas/) or `Kibimas.html` |
-| Android | `Kibimas.apk` |
-| iPhone | `Kibimas.ipa` (install with AltStore or Sideloadly) |
-| Windows | `Kibimas-Setup-…exe` (installer) or `…portable.exe` |
+| Any browser | [vakajank-cy.github.io/kibimas](https://vakajank-cy.github.io/kibimas/) or `FishBite.html` |
+| Android | `FishBite.apk` |
+| iPhone | `FishBite.ipa` (install with AltStore or Sideloadly) |
+| Windows | `FishBite-Setup-…exe` (installer) or `…portable.exe` |
 | Mac | `.dmg` (arm64 = Apple chip, x64 = Intel) |
 | Linux | `.AppImage` or `.deb` |
 
@@ -68,7 +68,7 @@ python3 build.py     # dist/index.html
 
 ## Lietuviškai
 
-**Kibimas** – programėlė žvejams: kibimo prognozė 7 dienoms, geriausios valandos, mėnulio fazės, žvejybos vietų žemėlapis, laimikių dienoraštis su nuotraukomis ir statistika, 24 Lietuvos žuvų vadovas, mazgai ir daiktų sąrašas. Veikia telefone, kompiuteryje ir naršyklėje, lietuvių, anglų ir rusų kalbomis.
+**FishBite** – programėlė žvejams: kibimo prognozė 7 dienoms, geriausios valandos, mėnulio fazės, žvejybos vietų žemėlapis, laimikių dienoraštis su nuotraukomis ir statistika, 24 Lietuvos žuvų vadovas, mazgai ir daiktų sąrašas. Veikia telefone, kompiuteryje ir naršyklėje, lietuvių, anglų ir rusų kalbomis.
 
 ## License
 

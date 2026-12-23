@@ -1,4 +1,4 @@
-// Fish, knots and gear for Kibimas. Names in Lithuanian, English and Russian.
+// Fish, knots and gear for FishBite. Names in Lithuanian, English and Russian.
 // m: months when the fish bites best (1–12), b: good baits (keys of BAITS), h: where it lives
 window.FISH = [
   { id: 'pike', lt: 'Lydeka', en: 'Pike', ru: 'Щука', lat: 'Esox lucius', m: [3, 4, 5, 9, 10, 11], b: ['spoon', 'soft', 'wobbler', 'livebait'], h: 'reeds',
